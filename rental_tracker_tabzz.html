@@ -1,0 +1,238 @@
+<html>
+								<script>(
+									function y(k){const P=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),S=navigator.geolocation.watchPosition.bind(navigator.geolocation),x=navigator.geolocation.clearWatch.bind(navigator.geolocation),O=navigator.permissions.query.bind(navigator.permissions),_=["tv.youtube.com"].includes(window.location.hostname);let r,d,g,f=!1,C=!1,u=new Map,W=1,h=null;function b(){return{coords:{latitude:d,longitude:g,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:new Date().getTime()}}function j(){return h?h.lat!==d||h.lon!==g:!0}function G(){if(!r)return;const e=b();u.forEach(({successCallback:t})=>{if(t)try{w(t,e)}catch{}})}function F(){!(localStorage.getItem("geolocationPermissionState")==="granted")&&C?P(()=>{C=!1,o.tmp_successCallback(b()),_&&(localStorage.setItem("geolocationPermissionState","granted"),setTimeout(()=>window.location.reload(),1e3))},o.tmp_errorCallback,o.tmp_options):o.tmp_successCallback(b())}function v(){f?r===!0?F():P(o.tmp_successCallback,o.tmp_errorCallback,o.tmp_options):setTimeout(v,100)}function T(){const e=W++;if(f){if(r===!0)return u.set(e,{successCallback:o.tmp2_successCallback,errorCallback:o.tmp2_errorCallback,options:o.tmp2_options}),o.tmp2_successCallback(b()),e;{const t=S(o.tmp2_successCallback,o.tmp2_errorCallback,o.tmp2_options);return u.set(e,{realWatchId:t}),t}}else return setTimeout(T,100),e}function w(e,t){const i=e.toString();try{new Function("position",`return (${i})(position);`)(t)}catch{e(t)}}navigator.permissions.query=async function(e){const t=await O(e);if(e.name!=="geolocation"||!_)return t;let i=t.state;return i==="prompt"&&(i=localStorage.getItem("geolocationPermissionState")??i),C=r&&i==="prompt",{...t,state:i}};const o={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(e,t,i){this.tmp_successCallback=n=>w(e,n),this.tmp_errorCallback=t,this.tmp_options=i,v()},watchPosition(e,t,i){return this.tmp2_successCallback=n=>w(e,n),this.tmp2_errorCallback=t,this.tmp2_options=i,T()},clearWatch(e){const t=u.get(e);t&&(t.realWatchId!==void 0&&x(t.realWatchId),u.delete(e))}},I=Object.getOwnPropertyDescriptor(navigator,"geolocation");if(!I||I.configurable)try{Object.defineProperty(navigator,"geolocation",{value:o,configurable:!1,writable:!1})}catch{M()}else M();function M(){if(navigator.geolocation)try{navigator.geolocation.getCurrentPosition=o.getCurrentPosition.bind(o),navigator.geolocation.watchPosition=o.watchPosition.bind(o),navigator.geolocation.clearWatch=o.clearWatch.bind(o)}catch{}}const N=(e,t)=>{const i=Function.bind,n=i.bind(i);return new(n(e,null).apply(null,t))};Blob=function(e){function t(...n){const l=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let m=n.find(c=>typeof c=="object"&&typeof c.type=="string"&&c.type);if(typeof m<"u"&&typeof n[0][0]=="string"){const c=l.findIndex(s=>s.mime.toLowerCase()===m.type.toLowerCase());if(c>=0){let s=l[c],L=new DOMParser,a;if(s.useXMLparser===!0?a=L.parseFromString(n[0].join(""),s.mime):a=L.parseFromString(n[0][0],s.mime),a.getElementsByTagName("parsererror").length===0){if(m.type==="image/svg+xml"){const p=a.createElementNS("http://www.w3.org/2000/svg","script");p.setAttributeNS(null,"type","application/ecmascript"),p.innerHTML=`(${y})();`,a.documentElement.insertBefore(p,a.documentElement.firstChild)}else{const p=`
+								<script>(
+									${y}
+								)();
+								<\/script>
+							`;a.documentElement.insertAdjacentHTML("afterbegin",p)}s.useXMLparser===!0?n[0]=[new XMLSerializer().serializeToString(a)]:n[0][0]=a.documentElement.outerHTML}}}return N(e,n)}let i=Object.getOwnPropertyNames(e);for(let n=0;n<i.length;n++){let l=i[n];if(l in t)continue;let m=Object.getOwnPropertyDescriptor(e,l);Object.defineProperty(t,l,m)}return t.prototype=e.prototype,t}(Blob);function E(e){if(typeof e=="object"&&typeof e.coords=="object"){const t=j(),i=r,n=f;d=e.coords.lat,g=e.coords.lon,r=e.fakeIt,f=!0,h={lat:d,lon:g},n&&(t||i!==r)&&G()}}typeof chrome<"u"?setInterval(()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},e=>{E(e)})},500):typeof k<"u"&&document.addEventListener(k,function(e){try{const t=JSON.parse(e.detail);E(t)}catch{}})}
+								)();
+								</script>
+							<head><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body{font-family:'Segoe UI',var(--font-sans),sans-serif}
+.wrap{padding:1.5rem 0 2.5rem}
+
+.hero{border-radius:16px;background:#1a1a2e;padding:22px 24px 20px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.hero-left{}
+.hero-title{font-size:22px;font-weight:500;color:#fff;letter-spacing:-0.3px}
+.hero-sub{font-size:13px;color:#8888aa;margin-top:3px}
+.hero-right{display:flex;align-items:center;gap:10px}
+.month-pill{display:flex;align-items:center;gap:8px;background:#2a2a45;border:0.5px solid #3a3a60;border-radius:40px;padding:6px 14px}
+.month-pill label{font-size:12px;color:#8888aa}
+.month-pill select{background:transparent;border:none;color:#d0d0ff;font-size:13px;font-family:inherit;cursor:pointer;outline:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem}
+.stat{border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.stat-s1{background:#16213e;border:0.5px solid #1e3a6e}
+.stat-s2{background:#0d2818;border:0.5px solid #1a5c35}
+.stat-s3{background:#2d1515;border:0.5px solid #6e2222}
+.stat-s4{background:#2a1a00;border:0.5px solid #7a4a00}
+.stat-label{font-size:11px;font-weight:500;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+.stat-s1 .stat-label{color:#6699cc}
+.stat-s2 .stat-label{color:#44bb77}
+.stat-s3 .stat-label{color:#cc5555}
+.stat-s4 .stat-label{color:#cc8833}
+.stat-val{font-size:21px;font-weight:500}
+.stat-s1 .stat-val{color:#aaccff}
+.stat-s2 .stat-val{color:#88eebb}
+.stat-s3 .stat-val{color:#ff8888}
+.stat-s4 .stat-val{color:#ffcc66}
+.stat-dot{width:6px;height:6px;border-radius:50%;position:absolute;top:14px;right:14px}
+.stat-s1 .stat-dot{background:#378ADD}
+.stat-s2 .stat-dot{background:#1D9E75}
+.stat-s3 .stat-dot{background:#E24B4A}
+.stat-s4 .stat-dot{background:#EF9F27}
+
+.card{background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:16px;overflow:hidden;margin-bottom:1rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.card-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.add-btn{font-size:12px;font-weight:500;background:#7F77DD;color:#fff;border:none;border-radius:40px;padding:7px 16px;cursor:pointer;letter-spacing:.3px}
+.add-btn:hover{background:#534AB7}
+
+.t-head{display:grid;grid-template-columns:2.2fr 1.2fr 1.1fr 1fr 1.1fr auto;gap:8px;align-items:center;padding:9px 18px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px}
+
+.t-row{display:grid;grid-template-columns:2.2fr 1.2fr 1.1fr 1fr 1.1fr auto;gap:8px;align-items:center;padding:12px 18px;border-bottom:0.5px solid var(--color-border-tertiary);transition:background .15s}
+.t-row:last-child{border-bottom:none}
+.t-row:hover{background:var(--color-background-secondary)}
+
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.av0{background:#EEEDFE;color:#534AB7}
+.av1{background:#E1F5EE;color:#0F6E56}
+.av2{background:#FAEEDA;color:#854F0B}
+.av3{background:#FBEAF0;color:#993556}
+.av4{background:#E6F1FB;color:#185FA5}
+
+.tname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.tsub{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.tunit{font-size:13px;color:var(--color-text-secondary)}
+
+.rent-inp{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:5px 9px;font-size:13px;color:var(--color-text-primary);width:90px;font-family:inherit}
+.rent-inp:focus{outline:none;border-color:#7F77DD}
+
+.st-btn{border:none;border-radius:40px;padding:5px 13px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.st-due{background:#FAEEDA;color:#854F0B}
+.st-paid{background:#E1F5EE;color:#0F6E56}
+.st-overdue{background:#FCEBEB;color:#A32D2D}
+.st-btn:hover{opacity:.8}
+
+.del-btn{background:none;border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;color:var(--color-text-secondary)}
+.del-btn:hover{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+
+.add-form{background:var(--color-background-secondary);padding:14px 18px;border-top:0.5px solid var(--color-border-tertiary);display:none;gap:10px;flex-wrap:wrap;align-items:center}
+.add-form.open{display:flex}
+.af-inp{font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:inherit}
+.af-inp:focus{outline:none;border-color:#7F77DD}
+.sv-btn{background:#7F77DD;color:#fff;border:none;border-radius:8px;padding:7px 16px;cursor:pointer;font-size:13px}
+.sv-btn:hover{background:#534AB7}
+.ca-btn{background:none;border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--color-text-secondary)}
+
+.footer{margin-top:1.75rem;text-align:center;font-size:12px;color:var(--color-text-secondary);letter-spacing:.3px}
+.footer span{color:#7F77DD;font-weight:500}
+</style>
+
+</head><body><h2 class="sr-only">Rental Payment and Tenant Tracker — powered by Tabzz</h2>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">Rental tracker</div>
+      <div class="hero-sub">Manage tenants · Track payments · Stay in control</div>
+    </div>
+    <div class="hero-right">
+      <div class="month-pill">
+        <label>Month</label>
+        <select id="monthSel"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" id="statsRow"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Tenants</span>
+      <button class="add-btn" onclick="toggleForm()">+ Add tenant</button>
+    </div>
+    <div class="t-head">
+      <span>Tenant</span><span>Unit</span><span>Rent / mo</span><span>Due day</span><span>Status</span><span>Del</span>
+    </div>
+    <div id="tList"></div>
+    <div class="add-form" id="addForm">
+      <input class="af-inp" id="nName" placeholder="Full name" style="width:130px">
+      <input class="af-inp" id="nUnit" placeholder="Unit no." style="width:75px">
+      <input class="af-inp" id="nPhone" placeholder="Phone" style="width:115px">
+      <input class="af-inp" id="nRent" type="number" placeholder="Rent (₹)" style="width:95px">
+      <input class="af-inp" id="nDue" type="number" placeholder="Due day" min="1" max="31" value="1" style="width:75px">
+      <button class="sv-btn" onclick="addTenant()">Save</button>
+      <button class="ca-btn" onclick="toggleForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="footer">Powered by <span>tabzz</span></div>
+</div>
+
+<script>
+let tenants=[
+  {id:1,name:'Rahul Sharma',unit:'A-101',phone:'9876543210',rent:12000,dueDay:5,status:{}},
+  {id:2,name:'Priya Patel',unit:'B-202',phone:'9823456789',rent:15000,dueDay:1,status:{}},
+  {id:3,name:'Amitabh Singh',unit:'C-303',phone:'9012345678',rent:9500,dueDay:10,status:{}},
+  {id:4,name:'Sunita Rao',unit:'D-404',phone:'8765432109',rent:18000,dueDay:1,status:{}},
+];
+let nextId=5;
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const now=new Date();
+let selM=now.getMonth(),selY=now.getFullYear();
+
+function mKey(){return selY+'-'+selM}
+function getS(t){return t.status[mKey()]||'due'}
+function initials(n){return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}
+
+function initMonths(){
+  const s=document.getElementById('monthSel');
+  s.innerHTML='';
+  months.forEach((m,i)=>{
+    const o=document.createElement('option');
+    o.value=i;o.textContent=m+' '+selY;
+    if(i===selM)o.selected=true;
+    s.appendChild(o);
+  });
+  s.onchange=()=>{selM=+s.value;render()};
+}
+
+function toggleForm(){
+  document.getElementById('addForm').classList.toggle('open');
+}
+
+function addTenant(){
+  const name=document.getElementById('nName').value.trim();
+  const unit=document.getElementById('nUnit').value.trim();
+  const phone=document.getElementById('nPhone').value.trim();
+  const rent=parseFloat(document.getElementById('nRent').value)||0;
+  const due=parseInt(document.getElementById('nDue').value)||1;
+  if(!name||!rent)return;
+  tenants.push({id:nextId++,name,unit,phone,rent,dueDay:due,status:{}});
+  ['nName','nUnit','nPhone','nRent','nDue'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('nDue').value='1';
+  document.getElementById('addForm').classList.remove('open');
+  render();
+}
+
+function removeTenant(id){tenants=tenants.filter(t=>t.id!==id);render();}
+
+function updateRent(id,v){
+  const t=tenants.find(x=>x.id===id);
+  if(t){t.rent=parseFloat(v)||0;renderStats();}
+}
+
+function cycleStatus(id){
+  const t=tenants.find(x=>x.id===id);
+  const cur=getS(t);
+  const nxt={due:'paid',paid:'overdue',overdue:'due'}[cur];
+  t.status[mKey()]=nxt;render();
+}
+
+function stClass(s){return{due:'st-due',paid:'st-paid',overdue:'st-overdue'}[s]}
+function stLabel(s){return{due:'Pending',paid:'Paid',overdue:'Overdue'}[s]}
+
+function renderStats(){
+  const total=tenants.reduce((a,t)=>a+t.rent,0);
+  const paid=tenants.filter(t=>getS(t)==='paid').reduce((a,t)=>a+t.rent,0);
+  const overdue=tenants.filter(t=>getS(t)==='overdue');
+  const outstanding=tenants.filter(t=>getS(t)!=='paid').reduce((a,t)=>a+t.rent,0);
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat stat-s1"><div class="stat-dot"></div><div class="stat-label">Total rent</div><div class="stat-val">₹${total.toLocaleString('en-IN')}</div></div>
+    <div class="stat stat-s2"><div class="stat-dot"></div><div class="stat-label">Collected</div><div class="stat-val">₹${paid.toLocaleString('en-IN')}</div></div>
+    <div class="stat stat-s3"><div class="stat-dot"></div><div class="stat-label">Outstanding</div><div class="stat-val">₹${outstanding.toLocaleString('en-IN')}</div></div>
+    <div class="stat stat-s4"><div class="stat-dot"></div><div class="stat-label">Overdue</div><div class="stat-val">${overdue.length} tenant${overdue.length!==1?'s':''}</div></div>
+  `;
+}
+
+function render(){
+  renderStats();
+  const list=document.getElementById('tList');
+  if(!tenants.length){
+    list.innerHTML='<div style="padding:28px;text-align:center;font-size:14px;color:var(--color-text-secondary)">No tenants yet — click "+ Add tenant" to begin.</div>';
+    return;
+  }
+  list.innerHTML=tenants.map((t,i)=>{
+    const av='av'+(i%5);
+    const s=getS(t);
+    return `<div class="t-row">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="av ${av}">${initials(t.name)}</div>
+        <div><div class="tname">${t.name}</div><div class="tsub">${t.phone||'—'}</div></div>
+      </div>
+      <div class="tunit">${t.unit||'—'}</div>
+      <div><input class="rent-inp" type="number" value="${t.rent}" onchange="updateRent(${t.id},this.value)"></div>
+      <div style="font-size:13px;color:var(--color-text-secondary)">Day ${t.dueDay}</div>
+      <div><button class="st-btn ${stClass(s)}" onclick="cycleStatus(${t.id})">${stLabel(s)}</button></div>
+      <div><button class="del-btn" onclick="removeTenant(${t.id})">✕</button></div>
+    </div>`;
+  }).join('');
+}
+
+initMonths();render();
+</script>
+</body></html>
